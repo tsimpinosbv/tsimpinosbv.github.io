@@ -1,10 +1,10 @@
 /* Check Mate Suite: small "⌂ Suite" button that appears inside Check Mate, Ημερολόγιο and V.C. Tips
    only when they were opened from the Suite (tsimpinosbv.github.io). Tap it to return to the Suite. */
 (function () {
-  /* personal display setting (all apps on this site share it): theme — follows the phone/computer until the
-     user taps the light/dark switch in the footer, then light or dark is remembered on this device */
-  var PREF = { theme: "" };
-  try { PREF.theme = localStorage.getItem("cm-theme") || ""; localStorage.removeItem("cm-big"); localStorage.removeItem("cm-compact"); } catch (e) {}
+  /* personal display setting (all apps on this site share it): theme — light unless the user taps the
+     light/dark switch in the footer; the choice is remembered on this device */
+  var PREF = { theme: "light" };
+  try { PREF.theme = localStorage.getItem("cm-theme") || "light"; localStorage.removeItem("cm-big"); localStorage.removeItem("cm-compact"); } catch (e) {}
   function applyPrefs() {
     var r = document.documentElement;
     if (PREF.theme === "light" || PREF.theme === "dark") r.setAttribute("data-theme", PREF.theme); else r.removeAttribute("data-theme");
